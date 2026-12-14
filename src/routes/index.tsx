@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BudgetForm } from "@/components/BudgetForm";
 import { CatalogFilters } from "@/components/CatalogFilters";
+import { WantPicker } from "@/components/WantPicker";
 import { MetroPicker } from "@/components/MetroPicker";
 import { OfferCard } from "@/components/OfferCard";
 import { OfferGridSkeleton } from "@/components/Skeletons";
@@ -311,6 +312,8 @@ function CatalogPage() {
       !filters.hiddenBrands.includes(brandSlug(brand)),
   );
   const activeFilters = countActiveFilters(filters);
+  const hasStation = Boolean(filters.metro);
+  const resettableFilters = activeFilters - (hasStation ? 1 : 0);
   const visibleOffers = useMemo(
     () =>
       prepared?.cards ??
@@ -496,7 +499,7 @@ function CatalogPage() {
   };
 
   const resetFilters = () => {
-    if (activeFilters === 0) return;
+    if (resettableFilters === 0) return;
     setQueryInput("");
     setFilters(
       {
@@ -505,12 +508,25 @@ function CatalogPage() {
         brand: undefined,
         hide: undefined,
         soon: undefined,
-        metro: undefined,
-        metroWide: undefined,
       },
-      { cleared: activeFilters },
+      { cleared: resettableFilters },
     );
   };
+
+  const toggleCategory = (value: string) =>
+    toggleFilter("cat", "category", filters.categories, value);
+
+  const clearCategories = () => {
+    if (filters.categories.length === 0) return;
+    setFilters({ cat: undefined }, { cleared: filters.categories.length });
+  };
+
+  const clearCategoriesButton =
+    filters.categories.length > 0 ? (
+      <Button variant="outline" onClick={clearCategories}>
+        {copy.filters.clearCategories}
+      </Button>
+    ) : null;
 
   const back = { budget, sort, q: search.q, metro: search.metro, metroWide: search.metroWide };
   const expandedRadius = formatDistance(EXPANDED_METRO_RADIUS_METERS);
@@ -540,6 +556,7 @@ function CatalogPage() {
             onChange={setInput}
             onSubmit={submit}
             onPick={pick}
+            want={<WantPicker selected={filters.categories} onToggle={toggleCategory} />}
             metro={
               hasMetro ? (
                 <MetroPicker
@@ -580,7 +597,7 @@ function CatalogPage() {
         query={queryInput}
         onQueryChange={setQueryInput}
         categories={filters.categories}
-        onToggleCategory={(value) => toggleFilter("cat", "category", filters.categories, value)}
+        onToggleCategory={toggleCategory}
         brands={brands ?? []}
         selectedBrands={filters.brands}
         hiddenBrands={filters.hiddenBrands}
@@ -589,6 +606,8 @@ function CatalogPage() {
         soon={filters.soon}
         onToggleSoon={toggleSoon}
         activeCount={activeFilters}
+        resettableCount={resettableFilters}
+        keepsMetro={hasStation}
         onReset={resetFilters}
       />
 
@@ -661,6 +680,7 @@ function CatalogPage() {
                 <Button variant="outline" onClick={() => pick(cheapestPrice)}>
                   {copy.catalog.showUpTo(cheapestPrice)}
                 </Button>
+                {clearCategoriesButton}
               </EmptyState>
             ) : (
               <EmptyState title={copy.catalog.emptyTitle} hint={copy.catalog.emptyHint}>
@@ -676,6 +696,7 @@ function CatalogPage() {
                         {chip.label}
                       </Button>
                     ))}
+                {clearCategoriesButton}
               </EmptyState>
             )}
           </div>
@@ -691,6 +712,7 @@ function CatalogPage() {
               >
                 {station ? copy.metro.any : copy.filters.reset}
               </Button>
+              {clearCategoriesButton}
             </EmptyState>
           </div>
         ) : (
