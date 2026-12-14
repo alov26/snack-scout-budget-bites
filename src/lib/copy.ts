@@ -87,6 +87,7 @@ export const copy = {
       combo: "🥡 Комбо",
     } satisfies Record<Exclude<Category, "other">, string>,
     brandsLabel: "Сеть",
+    brandsButton: (count: number) => (count > 0 ? `Сеть (${count})` : "Все сети"),
     hideBrand: (name: string) => `Скрыть сеть ${name}`,
     soon: "⏳ Скоро закончится",
     reset: "Сбросить фильтры",

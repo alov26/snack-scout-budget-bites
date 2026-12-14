@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BudgetForm } from "@/components/BudgetForm";
-import { CatalogFilters } from "@/components/CatalogFilters";
+import { BrandFilter } from "@/components/BrandFilter";
 import { WantPicker } from "@/components/WantPicker";
 import { MetroPicker } from "@/components/MetroPicker";
 import { OfferCard } from "@/components/OfferCard";
@@ -593,23 +593,6 @@ function CatalogPage() {
         </ol>
       </section>
 
-      <CatalogFilters
-        query={queryInput}
-        onQueryChange={setQueryInput}
-        categories={filters.categories}
-        onToggleCategory={toggleCategory}
-        brands={brands ?? []}
-        selectedBrands={filters.brands}
-        hiddenBrands={filters.hiddenBrands}
-        onToggleBrand={(value) => toggleFilter("brand", "brand", filters.brands, value)}
-        onToggleHidden={(value) => toggleFilter("hide", "hide_brand", filters.hiddenBrands, value)}
-        soon={filters.soon}
-        onToggleSoon={toggleSoon}
-        activeCount={activeFilters}
-        resettableCount={resettableFilters}
-        keepsMetro={hasStation}
-        onReset={resetFilters}
-      />
 
       <section aria-labelledby="results-title" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -626,7 +609,23 @@ function CatalogPage() {
                 : copy.catalog.found(visibleOffers.length, budget)
               : copy.catalog.resultsTitle}
           </h2>
-          <SortToggle value={sort} onChange={(next) => apply(budget, next)} />
+          <div className="flex flex-wrap items-center gap-2">
+            <SortToggle value={sort} onChange={(next) => apply(budget, next)} />
+            <BrandFilter
+              brands={brands ?? []}
+              selected={filters.brands}
+              onToggle={(value) => toggleFilter("brand", "brand", filters.brands, value)}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              aria-pressed={filters.soon}
+              onClick={toggleSoon}
+            >
+              {copy.filters.soon}
+            </Button>
+          </div>
         </div>
         {showMenuPeriod ? (
           <p role="status" className="-mt-2 text-sm font-medium text-muted-foreground">
