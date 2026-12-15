@@ -587,20 +587,21 @@ function CatalogPage() {
 
         <ol
           aria-label={copy.catalog.stepsTitle}
-          className="hidden flex-nowrap gap-2 sm:flex lg:col-span-2"
+          className="hidden flex-nowrap items-baseline gap-x-3 text-sm font-semibold text-ink sm:flex lg:col-span-2"
         >
           {copy.catalog.steps.map((step, index) => (
-            <li
-              key={step}
-              className="inline-flex items-center gap-1.5 rounded-full border-[2.5px] border-ink bg-card py-0.5 pr-3 pl-0.5 text-xs font-semibold whitespace-nowrap"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink font-display text-[10px] font-bold text-paper"
-              >
-                {index + 1}
+            <li key={step} className="inline-flex items-baseline gap-x-3 whitespace-nowrap">
+              {index > 0 ? (
+                <span aria-hidden="true" className="font-bold">
+                  →
+                </span>
+              ) : null}
+              <span className="inline-flex items-baseline gap-1.5">
+                <span aria-hidden="true" className="font-display text-base font-bold">
+                  {index + 1}.
+                </span>
+                {step}
               </span>
-              {step}
             </li>
           ))}
         </ol>
