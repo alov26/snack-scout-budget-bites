@@ -560,6 +560,12 @@ function CatalogPage() {
             {typed !== null ? copy.catalog.title(typed) : copy.catalog.titleFallback}
           </h1>
           <p className="max-w-xl sm:text-lg">{copy.catalog.lead}</p>
+          <p
+            aria-label={copy.catalog.stepsTitle}
+            className="hidden text-lg font-medium leading-relaxed text-ink sm:block"
+          >
+            {copy.catalog.steps.join(" → ")}
+          </p>
         </div>
 
         <div className="min-w-0">
@@ -585,12 +591,6 @@ function CatalogPage() {
           />
         </div>
 
-        <p
-          aria-label={copy.catalog.stepsTitle}
-          className="hidden text-sm font-medium leading-relaxed text-ink sm:block lg:col-span-2"
-        >
-          {copy.catalog.steps.join(" → ")}
-        </p>
       </section>
 
 
