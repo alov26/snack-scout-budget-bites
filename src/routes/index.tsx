@@ -585,26 +585,12 @@ function CatalogPage() {
           />
         </div>
 
-        <ol
+        <p
           aria-label={copy.catalog.stepsTitle}
-          className="hidden flex-nowrap items-baseline gap-x-3 text-sm font-semibold text-ink sm:flex lg:col-span-2"
+          className="hidden text-sm font-medium leading-relaxed text-ink sm:block lg:col-span-2"
         >
-          {copy.catalog.steps.map((step, index) => (
-            <li key={step} className="inline-flex items-baseline gap-x-3 whitespace-nowrap">
-              {index > 0 ? (
-                <span aria-hidden="true" className="font-bold">
-                  →
-                </span>
-              ) : null}
-              <span className="inline-flex items-baseline gap-1.5">
-                <span aria-hidden="true" className="font-display text-base font-bold">
-                  {index + 1}.
-                </span>
-                {step}
-              </span>
-            </li>
-          ))}
-        </ol>
+          {copy.catalog.steps.join(" → ")}
+        </p>
       </section>
 
 
