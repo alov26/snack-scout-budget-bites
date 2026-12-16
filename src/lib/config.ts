@@ -20,10 +20,8 @@ export const USE_MOCK_CATALOG =
  * локальном запуске (DEV) и на опубликованном сайте только при VITE_TELEGRAM_ENABLED=true,
  * когда серверная функция развёрнута.
  */
-export const TELEGRAM_ENABLED =
-  USE_MOCK_CATALOG ||
-  import.meta.env.DEV ||
-  import.meta.env["VITE_TELEGRAM_ENABLED"] === "true";
+// В копии для индивидуального проекта кнопка отключена: функция Telegram делается командой отдельно (ДЗ №3).
+export const TELEGRAM_ENABLED = false;
 const TEAM_SUPABASE_URL = "https://bxtqwlkmjxalsiuusgdq.supabase.co";
 export const CATALOG_SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || TEAM_SUPABASE_URL;
 const IS_TEAM_CATALOG = CATALOG_SUPABASE_URL === TEAM_SUPABASE_URL;
